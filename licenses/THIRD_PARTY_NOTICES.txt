@@ -1,0 +1,105 @@
+Paper Gomoku AI - Third-party notices
+======================================
+
+The application's own source code is distributed under GNU GPL v3.0
+(see LICENSE at project root), compatible with the bundled GPL engines.
+Full Markdown attribution is in THIRD_PARTY_NOTICES.md at the project root.
+
+1. Rapfi engine 0.44.01
+   Files: app/src/main/jniLibs/arm64-v8a/librapfi.so,
+          app/src/main/assets/engine_fallback/config.toml
+   Copyright (C) Rapfi developers (see third_party/rapfi/AUTHORS)
+   License: GNU General Public License v3.0 (licenses/Rapfi-GPL-3.0.txt)
+   Source: https://github.com/dhbloo/rapfi (commit 1387d1131219)
+   Corresponding source included in this project: third_party/rapfi/
+   Modifications: built as an ARM64 PIE executable for Android with statically
+   linked libc++ and 16 KB page alignment (-DNO_COMMAND_MODULES=ON
+   -DNO_MULTI_THREADING=ON -DUSE_NEON=ON -DANDROID_STL=c++_static,
+   -Wl,-z,max-page-size=16384); configuration adjusted (coord_conversion_mode =
+   "none", message_mode = "brief", freestyle-only NNUE weight entry).
+
+2. Rapfi network weights
+   Files: app/src/main/assets/engine_fallback/model210901.bin,
+          app/src/main/assets/engine_fallback/mix9svqfreestyle_bsmix.bin.lz4
+   License: CC0 1.0 Universal (licenses/rapfi-networks-CC0.txt)
+   Source: https://github.com/dhbloo/rapfi-networks
+
+3. PentaZen 0.4.18 (independent 15x15 verifier engine)
+   File: app/src/main/jniLibs/arm64-v8a/libpentazen15.so
+   Repo: https://github.com/sun-yuliang/PentaZen
+   Commit: ea2c584a53aaca84b1a86e7604cec5bffaa949e8
+   Original work license: MIT License (licenses/PentaZen-MIT.txt)
+   Threading/memory/transposition-table parts derive from Stockfish and are
+   distributed under GNU GPL v3 or later (licenses/PentaZen-GPL-3.0.txt).
+   Corresponding source included: third_party/PentaZen/ (including generated
+   15x15 Freestyle/Standard pattern headers under third_party/PentaZen/bin).
+   Modifications: compiled from upstream source for Android arm64 (PIE,
+   16 KB page alignment); no game-logic changes. Only the 15x15 mode is
+   packaged because upstream's optional 20-way switch is documented by
+   upstream/test evidence as crashing with 15-way pattern tables; the app
+   reports it as incompatible and skips it on other board sizes.
+
+4. blupig-gomoku (supplemental analysis engine)
+   File: app/src/main/jniLibs/arm64-v8a/libblupig.so
+   Repo: https://github.com/yunzhu-li/blupig-gomoku
+   Commit: 43e64d56ab40779b3f66d715777679aedb25284c
+   Copyright (C) Yunzhu Li and contributors
+   License: GNU GPL v3.0 (licenses/blupig-GPL-3.0.txt)
+   Corresponding source included: third_party/blupig-gomoku/
+   Modifications: compiled for Android arm64 (PIE, 16 KB page alignment);
+   no game-logic changes. Supports 15..20 square boards only; explicitly
+   skipped on other dimensions/rectangles.
+
+5. llama.cpp (local GGUF inference executable)
+   File: app/src/main/jniLibs/arm64-v8a/libllama-cli.so
+   Repo: https://github.com/ggml-org/llama.cpp
+   Commit: 2335c5adfb85b206ee86e72d1f9a94ebae9241e7
+   License: MIT License (licenses/llama.cpp-MIT.txt)
+   Copyright (c) 2023-2026 The ggml authors
+   Source snapshot included: third_party/llama.cpp/ (see third_party/SOURCES.md
+   for commit and reproducible build notes).
+   Usage: bundled command-line only (no network server built into the app),
+   invoked as a local subprocess with a local GGUF model, CPU threads, and
+   each run exits to release weights. No prompt leaves the device.
+
+6. Local language models (downloaded separately, not embedded)
+   * Qwen2.5-1.5B-Instruct-GGUF — Apache-2.0
+   * unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF — Apache-2.0 (repo metadata)
+   * openbmb/MiniCPM4-0.5B-QAT-Int4-GGUF — Apache-2.0
+   Exact URLs, revisions, file sizes and SHA-256 hashes: licenses/MODELS-NOTICE.txt
+
+7. AndroidX / Jetpack Compose libraries
+   (core-ktx, appcompat, lifecycle-runtime-ktx, activity-compose,
+   navigation-compose, Compose BOM and UI/foundation/material3)
+   Copyright The Android Open Source Project
+   License: Apache License 2.0 (licenses/Apache-2.0.txt)
+
+8. Material Components for Android
+   Copyright Google LLC
+   License: Apache License 2.0 (licenses/Apache-2.0.txt)
+
+9. Kotlin standard library and kotlinx.coroutines
+   Copyright JetBrains s.r.o. and contributors
+   License: Apache License 2.0 (licenses/Apache-2.0.txt)
+
+10. AndroidLiquidGlass / Backdrop 2.0.2 & Shapes 1.2.1
+   Repo: https://github.com/Kyant0/AndroidLiquidGlass
+   Copyright Kyant0 and contributors
+   License: Apache License 2.0 (licenses/LICENSE-AndroidLiquidGlass-Apache2.txt)
+   Usage: local AAR libraries providing the runtime-shader glass material
+   (Backdrop), the Shapes geometry, and the bundled catalog components
+   (LiquidBottomTabs / LiquidButton / LiquidSlider / LiquidToggle).
+
+11. Haze 2.3.0 (haze / haze-glass)
+   Repo: https://github.com/chrisbanes/haze
+   Copyright Chris Banes
+   License: Apache License 2.0 (licenses/Apache-2.0.txt)
+   Usage: Compose blur / haze source material behind liquid glass surfaces.
+
+12. open-motion — Codex Ultra slider reference
+   Repo: https://github.com/yogupro/open-motion
+   Copyright 2026 杭州智慧力量科技有限公司
+   License: MIT License (licenses/LICENSE-open-motion-MIT.txt)
+   Usage: visual and continuous-drag / snap / click interaction reference for
+   the five-tier effort slider, reimplemented natively in Compose Canvas at
+   app/src/main/java/com/papergomoku/v3/liquid/LiquidCodex.kt (no WebView).

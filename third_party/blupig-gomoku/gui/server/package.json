@@ -1,0 +1,12 @@
+{
+  "name": "blupig-gomoku-server",
+  "version": "0.0.4",
+  "scripts": {
+    "start": "node ."
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "license": "GPL-3.0"
+}

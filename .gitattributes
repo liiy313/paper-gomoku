@@ -1,0 +1,31 @@
+* text=auto eol=lf
+
+# 脚本与构建配置统一 LF
+gradlew text eol=lf
+*.sh text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.properties text eol=lf
+*.xml text eol=lf
+
+# Windows 脚本保持 CRLF（如未来新增）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.aar binary
+*.so binary
+*.bin binary
+*.lz4 binary
+*.zip binary
+*.gguf binary

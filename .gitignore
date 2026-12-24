@@ -1,0 +1,45 @@
+# 签名密钥与本地配置（绝不入库）
+keystore/
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+local.properties
+
+# Gradle / Kotlin / Android 构建产物
+.gradle/
+.kotlin/
+build/
+app/build/
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.apk.*
+*.hprof
+
+# IDE 与系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+
+# 大模型权重与本地测试资源（模型由应用内下载，不进仓库）
+*.gguf
+*.ggml
+*.onnx
+*.safetensors
+*.pt
+*.pth
+/models/
+/rebuild/
+
+# 本地证据与临时文件
+layout-evidence/
+docs/test-results/
+*.log
+*.tsv

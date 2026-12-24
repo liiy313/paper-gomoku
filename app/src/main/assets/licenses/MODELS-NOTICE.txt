@@ -1,0 +1,45 @@
+Paper Gomoku AI - local language model notices
+================================================
+
+The three GGUF model files are NOT bundled in the APK or the delivery ZIP.
+The Android app downloads them only after the user explicitly taps a download
+button in "引擎与模型" and verifies the exact size and SHA-256 before use.
+All inference happens locally through llama.cpp; no prompt or board data is
+uploaded by the app.
+
+1. Qwen2.5-1.5B-Instruct Q3_K_M
+   Repository: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF
+   Repository revision (checked 2026-12-22): 91cad51170dc346986eccefdc2dd33a9da36ead9
+   File: qwen2.5-1.5b-instruct-q3_k_m.gguf
+   Size: 924,455,968 bytes (881.6 MiB)
+   SHA-256: 58cb5c05ecef48e82961f1a2be6544145ea26136f69dddda4bbbd092f0e4b993
+   License declared by the model repository: Apache License 2.0
+   Local test: downloaded during v2.0.0 validation and SHA-256 matched.
+
+2. DeepSeek-R1-Distill-Qwen-1.5B Q3_K_M (unsloth GGUF)
+   Repository: https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF
+   Repository revision (checked 2026-12-22): 3cb4d15544a2a5e07439592b9a0965b6445fbd34
+   File: DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M.gguf
+   Size: 924,456,544 bytes (881.6 MiB)
+   SHA-256: 9631fc9350f681a4eef14e335a84868f33dd585c4854cd27a83cb202fa09cf8c
+   License declared by the GGUF repository: Apache License 2.0
+   (Upstream DeepSeek-R1 model family is published under the MIT License;
+   this quantized GGUF repository declares Apache-2.0 in its Hugging Face
+   model metadata.)
+   Note: this is a reasoning-distillation model built on a Qwen2 architecture
+   backbone. It shares a base architecture family with Qwen2.5-1.5B but has
+   distinct R1-style reasoning training and is used as an independent reviewer
+   role; this overlap is disclosed rather than hidden.
+   Local test: downloaded during v2.0.0 validation and SHA-256 matched.
+
+3. MiniCPM4-0.5B QAT Int4
+   Repository: https://huggingface.co/openbmb/MiniCPM4-0.5B-QAT-Int4-GGUF
+   Repository revision (checked 2026-12-22): 4d70679dbea99c0dfa7bef0c6fa1bffc25997246
+   File: MiniCPM4-0.5B-QAT-Int4_gptq_aware_q4_0.gguf
+   Size: 265,307,040 bytes (253.0 MiB)
+   SHA-256: fa4ad3f448355578ce5e4021204be319e5a3cb665fb173607f92bc139c96a290
+   License declared by the model repository: Apache License 2.0
+   Local test: downloaded during v2.0.0 validation, SHA-256 matched, and real
+   inference was executed with llama.cpp (CPU, no GPU required).
+
+Apache License 2.0 full text: licenses/Apache-2.0.txt (also bundled in APK assets).

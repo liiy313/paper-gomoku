@@ -1,0 +1,16 @@
+Rapfi engine resources
+======================
+Rapfi engine version: 0.44.01 (source commit 1387d1131219)
+Project: https://github.com/dhbloo/rapfi (formerly dhbloo/rapfi)
+License: GNU General Public License v3.0 (see Rapfi-GPL-3.0.txt)
+Network weights: https://github.com/dhbloo/rapfi-networks
+License of network weights: CC0 1.0 Universal (see rapfi-networks-CC0.txt)
+
+Files in this resource package:
+- config.toml : official gomocalc-mix9svq.toml adjusted for raw coordinates / brief output / freestyle-only weight
+- model210901.bin : classical base model from rapfi-networks
+- mix9svqfreestyle_bsmix.bin.lz4 : NNUE freestyle weight from rapfi-networks
+
+The complete corresponding Rapfi source code is included in the delivered
+source project under third_party/rapfi/ and is also available from the
+upstream project link above.

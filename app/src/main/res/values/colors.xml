@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper_bg">#070C16</color>
+    <color name="paper_surface">#0F172A</color>
+    <color name="paper_line">#223654</color>
+    <color name="ink">#E6F1FF</color>
+    <color name="ink_soft">#9FB3CC</color>
+    <color name="ink_faint">#64748B</color>
+    <color name="accent">#35D0FF</color>
+    <color name="accent_dark">#7DE3FF</color>
+    <color name="on_accent">#04121E</color>
+    <color name="primary">#35D0FF</color>
+    <color name="primary_container">#123A55</color>
+    <color name="on_primary_container">#C9F1FF</color>
+    <color name="secondary">#7C5CFF</color>
+    <color name="error">#FF6B81</color>
+    <color name="status_ok_bg">#0E3A2E</color>
+    <color name="status_ok_text">#6EE7B7</color>
+    <color name="status_warn_bg">#4A2F10</color>
+    <color name="status_warn_text">#FCD34D</color>
+    <color name="zoom_bg">#CC0F1B31</color>
+    <color name="secondary_btn_bg">#16243D</color>
+    <color name="white">#FFFFFF</color>
+    <color name="card_bg">#101C31</color>
+    <color name="card_border">#1F3657</color>
+    <color name="gold">#FFB020</color>
+    <color name="cyan">#35D0FF</color>
+    <color name="violet">#B388FF</color>
+    <color name="danger">#FF4D6D</color>
+    <color name="success">#4ADE80</color>
+</resources>

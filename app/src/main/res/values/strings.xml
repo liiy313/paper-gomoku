@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">纸上五子棋 AI 助手</string>
+    <string name="title">纸上五子棋 AI</string>
+    <string name="engine_ready">● 引擎就绪</string>
+    <string name="engine_missing">● 引擎未下载</string>
+    <string name="engine_checking">● 检查资源</string>
+    <string name="undo">悔棋</string>
+    <string name="new_game">新开一局</string>
+    <string name="strength_label">AI 强度</string>
+    <string name="strength_easy">简单</string>
+    <string name="strength_normal">普通</string>
+    <string name="strength_strong">强力</string>
+    <string name="strength_strongest">最强</string>
+    <string name="zoom_hint">双指缩放 · 拖动查看</string>
+    <string name="initial_result">这次你是执白还是黑？</string>
+    <string name="side_not_chosen">请选择执黑或执白开始</string>
+    <string name="side_dialog_title">这次你是执白还是黑？</string>
+    <string name="side_dialog_desc">选这一局由 AI 执哪一方：执黑由 AI 先下第一手；之后你只需在棋盘上点对方刚下的位置，AI 立刻自动算出并落好自己这一手，不需要切换黑白，也不需要点推荐按钮。</string>
+    <string name="choose_black">执黑（先手）</string>
+    <string name="choose_white">执白（后手）</string>
+    <string name="side_dialog_hint">黑棋先手。AI 落下的带「推荐」标签的棋子就是你要下在纸上的位置；点「悔棋」可撤回上一轮。</string>
+    <string name="info_desc">使用说明</string>
+    <string name="board_size_desc">修改棋盘尺寸</string>
+    <string name="zoom_in_desc">放大棋盘</string>
+    <string name="zoom_out_desc">缩小棋盘</string>
+    <string name="zoom_reset_desc">棋盘适应屏幕</string>
+</resources>
