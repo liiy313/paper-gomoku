@@ -1,0 +1,74 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # 仓库不包含签名私钥；未配置 keystore.properties 时 Release 会构建为未签名 APK。
+      - name: Unit + Robolectric tests
+        run: ./gradlew testDebugUnitTest --no-daemon --max-workers=2 --console=plain
+
+      - name: Android Lint
+        run: ./gradlew lintDebug --no-daemon --max-workers=2 --console=plain
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon --max-workers=2 --console=plain
+
+      - name: Verify APK signature and 16 KB alignment
+        run: |
+          BT="$ANDROID_HOME/build-tools/37.0.0"
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          "$BT/zipalign" -c -P 16 4 "$APK"
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-gomoku-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.txt
+            app/build/reports/lint-results-debug.xml
+          if-no-files-found: warn
