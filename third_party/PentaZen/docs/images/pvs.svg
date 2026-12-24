@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="398" viewBox="0 0 1120 398" role="img" aria-labelledby="title desc">
+  <title id="title">一手候选棋的三次搜索</title>
+  <desc id="desc">左边的树先少搜一层。得分超过 α 后，中间的树恢复完整深度，仍用零窗口。若得分介于 α 和 β 之间，右边的树用完整窗口复搜。虚线表示本次省去的分支，实际展开的分支随局面变化。</desc>
+  <style>
+    @media (max-width: 510px) {
+      text { font-size: 38px; }
+    }
+    @media (max-width: 420px) {
+      text { font-size: 46px; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="ink" cx=".32" cy=".22" r=".8">
+      <stop stop-color="#596a6a"/><stop offset=".7" stop-color="#203335"/><stop offset="1" stop-color="#0c1d1f"/>
+    </radialGradient>
+    <radialGradient id="ivory" cx=".35" cy=".25" r=".78">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#fffdf6"/><stop offset="1" stop-color="#e8decb"/>
+    </radialGradient>
+    <circle id="b" r="10.5" fill="url(#ink)" stroke="#112a2c" stroke-width="1.5"/>
+    <circle id="w" r="11" fill="url(#ivory)" stroke="#407569" stroke-width="2.5"/>
+    <circle id="skip" r="9.5" fill="#f8faf9" stroke="#cad7d3" stroke-width="2"/>
+    <g id="root" stroke="none">
+      <circle r="17" fill="url(#ink)"/>
+      <circle r="5" fill="#ff8559"/>
+    </g>
+    <g id="arrow" fill="none" stroke="#cf572d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+      <path d="M-56 0H56M43 -12L56 0 43 12"/>
+    </g>
+    <!-- Each level adds one ply. The narrow search omits the outer replies. -->
+    <path id="stem" d="M0 0C0 27 -78 27 -78 54M0 0C0 27 78 27 78 54
+      M-78 54Q-78 75 -48 108M78 54Q78 75 48 108
+      M-48 108L-72 162M-48 108L-24 162M48 108L24 162M48 108L72 162"/>
+    <path id="bottom" d="M-72 162L-82 216M-24 162L-28 216M24 162L28 216M72 162L82 216"/>
+    <path id="outer" d="M-78 54Q-78 75 -123 108M78 54Q78 75 123 108
+      M-123 108L-127 162M123 108L127 162
+      M-127 162L-145 216M-127 162L-110 216M127 162L110 216M127 162L145 216"/>
+    <g id="innerStones">
+      <use xlink:href="#root"/>
+      <use xlink:href="#w" x="-78" y="54"/><use xlink:href="#w" x="78" y="54"/>
+      <use xlink:href="#b" x="-48" y="108"/><use xlink:href="#b" x="48" y="108"/>
+      <use xlink:href="#w" x="-72" y="162"/><use xlink:href="#w" x="-24" y="162"/>
+      <use xlink:href="#w" x="24" y="162"/><use xlink:href="#w" x="72" y="162"/>
+    </g>
+    <g id="lastPly">
+      <use xlink:href="#b" x="-82" y="216"/><use xlink:href="#b" x="-28" y="216"/>
+      <use xlink:href="#b" x="28" y="216"/><use xlink:href="#b" x="82" y="216"/>
+    </g>
+    <g id="omitted">
+      <use xlink:href="#outer" fill="none" stroke="#c5d2cf" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <use xlink:href="#skip" x="-123" y="108"/><use xlink:href="#skip" x="123" y="108"/>
+      <use xlink:href="#skip" x="-127" y="162"/><use xlink:href="#skip" x="127" y="162"/>
+      <use xlink:href="#skip" x="-145" y="216"/><use xlink:href="#skip" x="-110" y="216"/>
+      <use xlink:href="#skip" x="110" y="216"/><use xlink:href="#skip" x="145" y="216"/>
+    </g>
+  </defs>
+  <rect width="1120" height="398" fill="#fff"/>
+  <g fill="none" stroke="#248372" stroke-width="4" transform="translate(176 91)">
+    <use xlink:href="#omitted"/>
+    <use xlink:href="#stem"/>
+    <use xlink:href="#bottom" stroke="#c5d2cf" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <use xlink:href="#innerStones"/>
+    <use xlink:href="#skip" x="-82" y="216"/><use xlink:href="#skip" x="-28" y="216"/>
+    <use xlink:href="#skip" x="28" y="216"/><use xlink:href="#skip" x="82" y="216"/>
+    <g transform="translate(384 0)">
+      <use xlink:href="#omitted"/>
+      <use xlink:href="#stem"/><use xlink:href="#bottom"/>
+      <use xlink:href="#innerStones"/><use xlink:href="#lastPly"/>
+    </g>
+    <g transform="translate(768 0)">
+      <use xlink:href="#stem"/><use xlink:href="#bottom"/><use xlink:href="#outer"/>
+      <use xlink:href="#innerStones"/><use xlink:href="#lastPly"/>
+      <use xlink:href="#b" x="-123" y="108"/><use xlink:href="#b" x="123" y="108"/>
+      <use xlink:href="#w" x="-127" y="162"/><use xlink:href="#w" x="127" y="162"/>
+      <use xlink:href="#b" x="-145" y="216"/><use xlink:href="#b" x="-110" y="216"/>
+      <use xlink:href="#b" x="110" y="216"/><use xlink:href="#b" x="145" y="216"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#193b38">
+    <g font-size="33" font-weight="600" transform="translate(0 43)">
+      <text x="176">减深试探</text><text x="560">恢复深度</text><text x="944">全窗复搜</text>
+    </g>
+    <g font-size="28" fill="#b44721" transform="translate(0 111)">
+      <text x="368">得分 &gt; α</text><use xlink:href="#arrow" x="368" y="29"/>
+      <text x="752">α &lt; 得分 &lt; β</text><use xlink:href="#arrow" x="752" y="29"/>
+    </g>
+    <g font-size="29" fill="#126655" transform="translate(0 372)">
+      <text x="176">零窗口 [α, α+1]</text>
+      <text x="560">零窗口 [α, α+1]</text>
+      <text x="944">完整窗口 [α, β]</text>
+    </g>
+  </g>
+</svg>

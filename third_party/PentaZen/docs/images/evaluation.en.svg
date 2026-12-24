@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="414" viewBox="0 0 1080 414" role="img" aria-labelledby="title desc">
+  <title id="title">How a move changes the evaluation</title>
+  <desc id="desc">Black plays at the marked point. The engine updates just four lines. White’s score falls from 453 to 370 and Black’s rises from 453 to 780. The average of the two score differences is −205.</desc>
+  <style>
+    @media (max-width: 510px) {
+      .label, .formula, .scores { font-size: 37px; }
+    }
+    @media (max-width: 420px) {
+      .label { font-size: 44px; }
+      .formula { font-size: 40px; }
+      .scores { font-size: 39px; letter-spacing: -1px; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wood" x2=".3" y2="1">
+      <stop stop-color="#fff2d8"/><stop offset="1" stop-color="#f7dfb7"/>
+    </linearGradient>
+    <radialGradient id="black" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#526060"/><stop offset=".7" stop-color="#19282a"/><stop offset="1" stop-color="#081316"/>
+    </radialGradient>
+    <radialGradient id="white" cx=".34" cy=".28" r=".77">
+      <stop stop-color="#fff"/><stop offset=".68" stop-color="#fffcf6"/><stop offset="1" stop-color="#dfd8c9"/>
+    </radialGradient>
+    <g id="b">
+      <circle cy="2" r="18" fill="#725032" opacity=".24"/>
+      <circle r="17.5" fill="url(#black)" stroke="#132023"/>
+    </g>
+    <g id="w">
+      <circle cy="2" r="18" fill="#725032" opacity=".24"/>
+      <circle r="17.5" fill="url(#white)" stroke="#a79b85" stroke-width="1.5"/>
+    </g>
+    <g id="board">
+      <rect x="-140" y="-140" width="280" height="280" rx="10" fill="url(#wood)" stroke="#edd3a6" stroke-width="1.5"/>
+      <path d="M-120 -140V140M-80 -140V140M-40 -140V140M0 -140V140M40 -140V140M80 -140V140M120 -140V140
+               M-140 -120H140M-140 -80H140M-140 -40H140M-140 0H140M-140 40H140M-140 80H140M-140 120H140"
+            stroke="#ae8a58" stroke-width="1.4" fill="none"/>
+    </g>
+    <path id="lines" d="M-128 0H128M0 -128V128M-125 -125L125 125M-125 125L125 -125" fill="none" stroke-linecap="round"/>
+    <g id="position">
+      <use xlink:href="#b" x="-40"/><use xlink:href="#w" y="-40"/>
+      <use xlink:href="#b" x="40"/><use xlink:href="#w" y="40"/>
+      <use xlink:href="#b" x="-40" y="-80"/><use xlink:href="#w" x="-80" y="40"/>
+      <use xlink:href="#b" x="40" y="80"/><use xlink:href="#w" x="80" y="-40"/>
+    </g>
+    <g id="arrow" stroke="#68867f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-19 0H19M8 -11L19 0 8 11"/>
+    </g>
+  </defs>
+  <rect width="1080" height="414" fill="#fff"/>
+  <g text-anchor="middle" fill="#193b38" font-family="Arial, 'Helvetica Neue', sans-serif">
+    <g class="label" font-size="30" font-weight="600" transform="translate(0 43)">
+      <text x="165">Before</text><text x="521">Black plays</text><text x="895">White’s view</text>
+    </g>
+    <g transform="translate(165 207)">
+      <use xlink:href="#board"/>
+      <use xlink:href="#position"/>
+      <circle r="16" fill="#fffaf2" fill-opacity=".65" stroke="#cd512d" stroke-width="3" stroke-dasharray="6 4"/>
+    </g>
+    <use xlink:href="#arrow" x="343" y="207"/>
+    <g transform="translate(521 207)">
+      <use xlink:href="#board"/>
+      <use xlink:href="#lines" stroke="#008575" stroke-opacity=".17" stroke-width="18"/>
+      <use xlink:href="#lines" stroke="#147b6c" stroke-width="3.5"/>
+      <use xlink:href="#position"/>
+      <circle r="20" fill="#d0522e"/><use xlink:href="#b"/><circle r="6" fill="#ff865b"/>
+    </g>
+    <use xlink:href="#arrow" x="699" y="207"/>
+    <g class="scores" font-family="Arial, sans-serif" font-size="31" fill="#273a38">
+      <g transform="translate(160 390)">
+        <use xlink:href="#w" transform="translate(-116 -10) scale(.73)"/><text x="-70">453</text>
+        <text x="-24">−</text><use xlink:href="#b" transform="translate(8 -10) scale(.73)"/><text x="54">453</text>
+        <text x="98">=</text><text x="129" font-weight="bold" fill="#087668">0</text>
+      </g>
+      <g transform="translate(507 390)">
+        <use xlink:href="#w" transform="translate(-133 -10) scale(.73)"/><text x="-88">370</text>
+        <text x="-43">−</text><use xlink:href="#b" transform="translate(-12 -10) scale(.73)"/><text x="34">780</text>
+        <text x="78">=</text><text x="137" font-weight="bold" fill="#087668">−410</text>
+      </g>
+    </g>
+    <g transform="translate(895 208)">
+      <circle r="136" fill="#eff8f4"/>
+      <path d="M-92 0H92" stroke="#b7d6c8" stroke-width="2"/>
+      <text class="formula" y="-36" font-family="Arial, sans-serif" font-size="35" fill="#226f63">(0 − 410) ÷ 2</text>
+      <text y="75" font-family="Arial, sans-serif" font-size="70" font-weight="bold" fill="#104f46">−205</text>
+    </g>
+    <text class="label" x="895" y="390" font-size="28" fill="#546c67">Average gap</text>
+  </g>
+</svg>

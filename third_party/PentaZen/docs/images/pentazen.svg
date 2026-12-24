@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">PentaZen · Gomoku &amp; Renju</title>
+  <desc id="desc">夕阳下的山峦与棋盘。五颗白子连成一线，朱红色圆点标出最后一手。</desc>
+  <style>
+    @media (max-width: 680px) {
+      .subtitle { font-size: 34px; }
+    }
+    @media (max-width: 480px) {
+      .subtitle { font-size: 44px; letter-spacing: 5px; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#fff8e8"/><stop offset="1" stop-color="#f0dfbc"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#cf452c"/><stop offset="1" stop-color="#ffab65"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".35" y2="1">
+      <stop stop-color="#1d4a45"/><stop offset="1" stop-color="#092a2c"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#699487"/><stop offset="1" stop-color="#ece2c3"/>
+    </linearGradient>
+    <radialGradient id="maple" cx=".55" cy=".22" r=".84">
+      <stop stop-color="#fff0cf"/><stop offset=".64" stop-color="#f6dbad"/><stop offset="1" stop-color="#edc38b"/>
+    </radialGradient>
+    <radialGradient id="black" cx=".36" cy=".26" r=".75">
+      <stop stop-color="#596567"/><stop offset=".28" stop-color="#303c40"/>
+      <stop offset=".77" stop-color="#071014"/><stop offset=".93" stop-color="#02080b"/><stop offset="1" stop-color="#243436"/>
+    </radialGradient>
+    <radialGradient id="white" cx=".34" cy=".26" r=".78">
+      <stop stop-color="#fff"/><stop offset=".46" stop-color="#fffbeb"/>
+      <stop offset=".81" stop-color="#e6dfcd"/><stop offset=".94" stop-color="#b7b5a8"/><stop offset="1" stop-color="#f4ecd9"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop offset=".55" stop-color="#693812" stop-opacity=".56"/><stop offset="1" stop-color="#693812" stop-opacity="0"/>
+    </radialGradient>
+    <path id="edge" d="M912 -20Q713 90 576 380H1300V-20Z"/>
+    <clipPath id="board"><use xlink:href="#edge"/></clipPath>
+    <pattern id="grid" width="76" height="76" patternUnits="userSpaceOnUse" x="-38" y="-38">
+      <path d="M38 0V76M0 38H76" fill="none" stroke="#94632d" stroke-width="1.7" opacity=".66"/>
+    </pattern>
+    <g id="b">
+      <circle cx="2" cy="8" r="42" fill="url(#shade)"/>
+      <circle r="33" fill="url(#black)" stroke="#011012" stroke-width="1.3"/>
+    </g>
+    <g id="w">
+      <circle cx="2" cy="8" r="42" fill="url(#shade)"/>
+      <circle r="33" fill="url(#white)" stroke="#bfa984"/>
+    </g>
+    <path id="bird" d="M-16 -7Q-5 -5 0 0Q8 -7 21 -6Q7 -4 0 4Q-5 -3 -16 -7" fill="#244944"/>
+  </defs>
+  <path fill="url(#paper)" d="M0 0H1280V360H0Z"/>
+  <circle cx="678" cy="134" r="73" fill="url(#sun)"/>
+  <path fill="#fff1d3" opacity=".65" d="M576 155L734 149 669 155 746 156 629 161ZM669 183L823 179 769 185Z"/>
+  <use xlink:href="#bird" transform="translate(578 83) rotate(-11) scale(.85)"/>
+  <use xlink:href="#bird" transform="translate(606 62) rotate(13) scale(.53)"/>
+  <use xlink:href="#bird" transform="translate(547 62) rotate(-18) scale(.44)"/>
+  <path fill="url(#mist)" opacity=".6" d="M0 237L19 230 44 238 73 242 120 261 176 275 234 267 261 272 330 248 363 252 405 237 434 236 480 218 498 222 555 189 592 201 624 178 645 181 677 154 697 168 713 164 743 180 803 155 850 199V360H0Z"/>
+  <path fill="#679185" d="M0 282L67 272 98 278 136 274 187 292 256 288 316 273 337 278 390 265 401 268 454 241 484 241 511 225 537 230 573 216 589 219 615 198 626 202 652 187 676 204 734 186 789 144V360H0Z"/>
+  <path fill="#406e64" d="M0 248L20 256 45 254 102 280 144 289 202 309 270 316 367 299 442 286 472 264 516 263 581 232 613 238 630 230 662 221 691 197 719 192 789 132 836 137V360H0Z"/>
+  <path fill="#d5d8b8" opacity=".4" d="M65 308Q185 290 311 293T559 268L400 302 473 300 285 329Z"/>
+  <path fill="url(#ink)" d="M0 270L18 282 39 284 73 306 95 306 154 329 194 329 256 341 347 336 424 316 452 300 478 304 501 294 518 295 548 276 580 265 592 253 609 254 648 226 653 231 718 197 821 157V360H0Z"/>
+  <g fill="#153633" font-family="Georgia, 'Times New Roman', serif">
+    <text x="70" y="167" font-size="128" letter-spacing="-5" textLength="501" lengthAdjust="spacingAndGlyphs">Penta<tspan dx="13" font-style="italic" letter-spacing="-2">Zen</tspan></text>
+    <text class="subtitle" x="82" y="222" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="7">GOMOKU <tspan fill="#bb442c">·</tspan> RENJU</text>
+  </g>
+  <use xlink:href="#edge" fill="url(#maple)" stroke="#fffaf0" stroke-width="6"/>
+  <g clip-path="url(#board)">
+    <g transform="translate(852 222) rotate(-14)">
+      <path d="M-380 -380H608V380H-380Z" fill="url(#grid)"/>
+      <use xlink:href="#b" x="76" y="-152"/>
+      <use xlink:href="#w" x="228" y="-152"/>
+      <use xlink:href="#b" x="-76" y="-76"/>
+      <use xlink:href="#w" y="-76"/>
+      <use xlink:href="#b" x="76" y="-76"/>
+      <use xlink:href="#b" x="152" y="-76"/>
+      <use xlink:href="#w" x="304" y="-76"/>
+      <use xlink:href="#b" x="380"/>
+      <use xlink:href="#w" x="-152" y="76"/>
+      <use xlink:href="#b" x="-76" y="76"/>
+      <use xlink:href="#b" x="76" y="76"/>
+      <use xlink:href="#b" x="228" y="76"/>
+      <use xlink:href="#b" x="304" y="76"/>
+      <use xlink:href="#w" x="76" y="152"/>
+      <use xlink:href="#b" x="152" y="152"/>
+      <use xlink:href="#w" x="228" y="152"/>
+      <path d="M0 0H304" stroke="#d4522c" stroke-width="6"/>
+      <use xlink:href="#w"/><use xlink:href="#w" x="76"/><use xlink:href="#w" x="152"/>
+      <use xlink:href="#w" x="228"/><use xlink:href="#w" x="304"/>
+      <circle r="8" fill="#d64729"/>
+    </g>
+  </g>
+</svg>
