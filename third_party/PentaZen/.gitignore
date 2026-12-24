@@ -1,0 +1,8 @@
+*.exe
+*.o
+*.out
+*.pyc
+*.vscode
+pattern_*.h
+test/exe
+test/folder
